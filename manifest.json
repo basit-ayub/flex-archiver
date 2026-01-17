@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Flex Marks Archiver",
+  "version": "1.0",
+  "description": "Saves Flex course data to local JSON",
+  
+
+  "permissions": ["activeTab", "scripting"],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Archive Marks"
+  }
+}
