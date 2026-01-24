@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Marks Viewer</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #333; }
+        
+        /* The Drop Zone */
+        #drop-zone {
+            border: 3px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 50px;
+            text-align: center;
+            background: white;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        #drop-zone.hover { background: #ebf8ff; border-color: #4299e1; }
+        #drop-zone h2 { margin-top: 0; color: #2d3748; }
+        #drop-zone p { color: #718096; }
+
+        /* The Report Layout */
+        #report { display: none; max-width: 1000px; margin: 0 auto; }
+        
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .course-header {
+            background: #2b6cb0;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .assessment-group { padding: 15px 20px; border-bottom: 1px solid #edf2f7; }
+        .assessment-group:last-child { border-bottom: none; }
+        
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #edf2f7; }
+        th { color: #718096; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        tr:last-child td { border-bottom: none; }
+        
+        .score { font-weight: bold; color: #2b6cb0; }
+        .empty-msg { color: #a0aec0; font-style: italic; font-size: 0.9rem; }
+        
+        .total-badge {
+            background: #bee3f8;
+            color: #2c5282;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="drop-zone">
+        <h2>Drag & Drop your JSON file here</h2>
+        <p>or click to select file</p>
+        <input type="file" id="fileInput" accept=".json" style="display:none">
+    </div>
+
+    <div id="report"></div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('fileInput');
+        const reportDiv = document.getElementById('report');
+
+        // Handle Drag & Drop Events
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('hover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('hover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('hover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        // Handle Click to Upload
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if (!file || file.type !== 'application/json') {
+                alert("Please drop a valid JSON file.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    renderReport(data);
+                } catch (err) {
+                    alert("Error parsing JSON. Is the file corrupted?");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function renderReport(data) {
+            dropZone.style.display = 'none';
+            reportDiv.style.display = 'block';
+            let html = '';
+
+            data.forEach(course => {
+                html += `<div class="course-card">
+                            <div class="course-header">${course.name}</div>`;
+                
+                for (const [catName, catData] of Object.entries(course.assessments)) {
+                    // Logic to hide empty sections (unless it's a Total section)
+                    const isTotal = catName.toLowerCase().includes("total");
+                    const hasItems = catData.items && catData.items.length > 0;
+                    const hasScore = parseFloat(catData.categoryTotal) > 0;
+
+                    if (hasItems || hasScore || isTotal) {
+                        html += `<div class="assessment-group">
+                                    <div class="group-header">
+                                        <span>${catName}</span>
+                                        <span class="total-badge">${catData.categoryTotal} / ${catData.categoryMax || '-'}</span>
+                                    </div>`;
+                        
+                        if (hasItems) {
+                            html += `<table>
+                                        <thead><tr><th>Obtained</th><th>Total</th></tr></thead>
+                                        <tbody>`;
+                            catData.items.forEach(item => {
+                                html += `<tr>
+                                            <td class="score">${item.obtained}</td>
+                                            <td>${item.total}</td>
+                                         </tr>`;
+                            });
+                            html += `</tbody></table>`;
+                        } else if (!isTotal) {
+                            html += `<div class="empty-msg">No individual marks uploaded yet.</div>`;
+                        }
+                        html += `</div>`;
+                    }
+                }
+                html += `</div>`;
+            });
+
+            reportDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
