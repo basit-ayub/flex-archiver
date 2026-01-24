@@ -1,31 +1,149 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <style>
-      body {
-        width: 300px;
-        font-family: Arial, sans-serif;
-        padding: 15px;
-        text-align: center;
-      }
-      button {
-        background-color: #4CAF50;
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        cursor: pointer;
-        font-size: 16px;
-        border-radius: 5px;
-      }
-      button:hover {
-        background-color: #45a049;
-      }
-    </style>
-  </head>
-  <body>
-    <h3>Flex Archiver</h3>
-    <p>Click to save current semester marks.</p>
-    <button id="saveBtn">Save Marks</button>
-    <script> src="popup.js" </script>
-    </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --primary-bg: #ffffff;
+      --secondary-bg: #f8f9fa;
+      --text-main: #2d3748;
+      --text-sub: #718096;
+      --json-color: #10b981; 
+      --json-hover: #059669;
+      --pdf-color: #ef4444;  
+      --pdf-hover: #dc2626;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    body {
+      width: 320px; 
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--secondary-bg);
+      color: var(--text-main);
+    }
+
+    .container {
+      background-color: var(--primary-bg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .icon-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background-color: #e0f2fe; 
+      color: #0284c7;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column; 
+      gap: 10px;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: white;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    button svg {
+      margin-right: 8px;
+      width: 18px;
+      height: 18px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #btnJson {
+      background-color: var(--json-color);
+    }
+    #btnJson:hover {
+      background-color: var(--json-hover);
+      box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+    }
+
+    #btnPdf {
+      background-color: var(--pdf-color);
+    }
+    #btnPdf:hover {
+      background-color: var(--pdf-hover);
+      box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
+    }
+
+    .footer {
+      margin-top: 15px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      font-size: 11px;
+      color: #a0aec0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h3>Flex Archiver</h3>
+      <p>Export your detailed transcript securely.</p>
+    </div>
+
+    <div class="actions">
+      <button id="btnJson">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download JSON
+      </button>
+      
+      <button id="btnPdf">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Generate PDF
+      </button>
+    </div>
+
+    <div class="footer">
+      Ready to scrape current tab
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
 </html>

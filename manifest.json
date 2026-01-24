@@ -2,8 +2,12 @@
   "manifest_version": 3,
   "name": "Flex Marks Archiver",
   "version": "1.0",
-  "description": "Saves Flex course data to local JSON",
+  "description": "Saves Flex course data to local JSON or PDF",
   
+  "icons": {
+  "16": "icon.png",   
+  "48": "icon.png",   
+  "128": "icon.png"}  ,
 
   "permissions": ["activeTab", "scripting"],
 
