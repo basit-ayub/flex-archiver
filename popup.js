@@ -35,6 +35,7 @@ function scrapeAndExport(mode) {
             id: courseId,
             name: courseName,
             assessments: {}
+            
         };
 
         const cards = tab.querySelectorAll(".card");

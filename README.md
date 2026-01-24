@@ -8,7 +8,7 @@ A lightweight browser extension designed to archive and export detailed marks fr
 ## JSON Viewer
 
 
- **[Open Flex Viewer Dashboard](https://yourusername.github.io/flex-archiver/)**
+ **[Open Flex Viewer Dashboard](https://basit-ayub.github.io/flex-archiver/)**
 
 *Just drag and drop your exported `.json` file to view your transcript.*
 
@@ -16,7 +16,7 @@ A lightweight browser extension designed to archive and export detailed marks fr
 
 To use the extension, you need to load it into your browser manually (Developer Mode).
 
-1.  **[Download the latest Extension ZIP](https://github.com/yourusername/flex-archiver/releases)** from the Releases page.
+1.  **[Download the latest Extension ZIP](https://github.com/basit-ayub/flex-archiver/releases)** from the Releases page.
 2.  **Unzip** the file to a folder on your computer.
 3.  Open **Google Chrome** (or Edge/Brave).
 4.  Type `chrome://extensions` in the address bar and press Enter.
